@@ -15,6 +15,12 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentLang = localStorage.getItem('lang') || 'fr';
     let activeFilter = 'all';
 
+    // Footer year stays current automatically
+    const footerYearEl = document.querySelector('.footer-bottom p');
+    if (footerYearEl) {
+        footerYearEl.innerHTML = footerYearEl.innerHTML.replace(/(&copy;|©)\s*\d{4}/, `$1 ${new Date().getFullYear()}`);
+    }
+
     // Theme toggle
     const savedTheme = localStorage.getItem('theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
