@@ -579,6 +579,100 @@ body {
     background: rgba(0, 0, 0, 0.03);
 }
 
+/* HACKATHONS & BOOTCAMPS */
+.hack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.hack-card {
+    background: var(--bg-elevated);
+    padding: 1.75rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: background 0.2s;
+}
+
+.hack-card:hover {
+    background: var(--bg-surface);
+}
+
+.hack-ic {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    border-radius: 12px;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid var(--border);
+}
+
+.hack-card > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.hack-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.hack-kicker {
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hack-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.75rem;
+    line-height: 1.25;
+}
+
+.hack-card .bullets {
+    font-size: 0.88rem;
+    margin: 0 0 1rem;
+    padding-left: 1.1rem;
+}
+
+.hack-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.hack-tags span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.18rem 0.45rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--fg-muted);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="light"] .hack-tags span {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .hack-ic {
+    background: rgba(99, 102, 241, 0.08);
+}
+
 /* EXPERIENCE */
 .timeline-content h5 a {
     color: inherit;
@@ -1152,6 +1246,7 @@ body {
 @media (max-width: 1024px) {
     .skills-grid { grid-template-columns: repeat(2, 1fr); }
     .services-grid { grid-template-columns: 1fr; }
+    .hack-grid { grid-template-columns: 1fr; }
     .exp-grid { grid-template-columns: 1fr; gap: 2rem; }
 }
 
