@@ -239,6 +239,12 @@ document.addEventListener('DOMContentLoaded', () => {
         health: 'fa-heart-pulse'
     };
 
+    // Demo URLs known to be dead (skip the Demo button for these)
+    const DEAD_DEMOS = new Set([
+        'https://cortex-llms98.vercel.app',
+        'https://morocco-economic-pipeline.vercel.app'
+    ]);
+
     function buildProjectCard(repo) {
         const cats = detectCategory(repo);
         const category = cats.join(' ');
@@ -252,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .filter(t => !existingTags.has(t.toLowerCase()))
             .map(t => `<span>${escapeHtml(t)}</span>`).join('');
         const desc = repo.description || EXTRA_DESC[(repo.name || '').toLowerCase()] || '';
-        const homepage = repo.homepage
+        const homepage = (repo.homepage && !DEAD_DEMOS.has(repo.homepage))
             ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener" class="project-link"><i class="fas fa-external-link-alt"></i> <span data-i18n="btn_demo">Demo</span></a>`
             : '';
         const stars = repo.stargazers_count
