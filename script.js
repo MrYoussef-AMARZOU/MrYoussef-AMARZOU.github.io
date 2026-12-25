@@ -146,7 +146,45 @@ document.addEventListener('DOMContentLoaded', () => {
     const CONTRIBUTED_FORKS = ['opencode-ip-rotator'];
     // Extra tags not present in GitHub repo topics
     const EXTRA_TAGS = {
-        'pentest-lab': ['Kali Linux']
+        'pentest-lab': ['Kali Linux', 'Pentest', 'OT/SCADA'],
+        'fixme-demo': ['FastAPI', 'Python', 'AI', 'Chatbot'],
+        'fixme': ['FastAPI', 'React', 'Supabase', 'TypeScript', 'AI', 'Chatbot'],
+        'safqadesk_rag': ['FastAPI', 'RAG', 'BM25', 'Python'],
+        'headroom-netflix-benchmark': ['Python', 'LLM', 'Token Compression', 'Benchmark'],
+        'benayfacile': ['Python', 'BAEL', 'RPS', 'Robot Structural Analysis', 'BTP'],
+        'opencode-ip-rotator': ['Python', 'Cloudflare WARP', 'SQLite', 'Proxy'],
+        'datapulse': ['Python', 'Airflow', 'Soda Core', 'Grafana', 'OTLP'],
+        'metre-ba-agent': ['Python', 'PDF', 'Excel', 'Vision', 'RAG'],
+        'cortexai': ['Rust', 'Python', 'Kuramoto', 'LLM', 'Neurodynamics'],
+        'carewatch': ['JavaScript', 'rPPG', 'HRV', 'Webcam', 'Novu', 'Telegram', 'i18n'],
+        'squadron': ['Python', 'Multi-Agent', 'LLM'],
+        'relevio': ['Python', 'FastAPI', 'FAISS', 'LightGBM', 'MLOps', 'DuckDB', 'Redis'],
+        'github-trend-watcher': ['Python', 'stdlib', 'GitHub API'],
+        'egf-structural-suite': ['TypeScript', 'Rust', 'React', 'VBA Migration'],
+        'cortexllms': ['AI', 'LLM', 'RAG', 'MCP', 'Token Compression'],
+        'rag-platform': ['FastAPI', 'LangChain', 'Qdrant', 'Supabase', 'OpenAI', 'RAG'],
+        'agentforge-platform': ['Python', 'Streamlit', 'MCP', 'Agents', 'Token Compression'],
+        'mcp-rag-skills-agent': ['Python', 'MCP', 'RAG', 'Industrial AI'],
+        'lasqai': ['TypeScript', 'LLM', 'Multi-Model', 'Synthesis'],
+        'jobseekerskills': ['AI', 'Claude', 'Career'],
+        'ai-orchestration-mvp': ['Python', 'RAG', 'MCP', 'Local-First'],
+        'morocco-economic-pipeline': ['Python', 'ETL', 'ML', 'Data Pipeline'],
+        'uipath-open-source': ['UiPath', 'RPA', 'REFramework'],
+        'dynamicisland_windows': ['C#', 'Windows', 'UI'],
+        'fm-dashboard': ['Python', 'FastAPI', 'SQLite', 'Facility Management'],
+        'rasdeco-maroc': ['Jupyter', 'Python', 'ML', 'Economics'],
+        'scada-hmi': ['JavaScript', 'OPC-UA', 'Modbus', 'MQTT', 'InfluxDB', 'SCADA'],
+        'ingamar-bi': ['TypeScript', 'BI', 'AI/ML', 'Dashboards', 'NLP'],
+        'project-omni-scrum': ['JavaScript', 'Agile', 'Scrum'],
+        'project-omni': ['Python', 'Multi-Agent', 'ETL'],
+        'rice-type-classification': ['Jupyter', 'Python', 'ML', 'Classification']
+    };
+
+    // Curated descriptions for repos with empty/weak GitHub descriptions
+    const EXTRA_DESC = {
+        'cortexllms': 'CortexLLMs — Open-source LLM tools for RAG, MCP agents, token compression, and AI orchestration.',
+        'project-omni-scrum': 'Project OMNI — Scrum orchestration module for the multi-agent ETL engine.',
+        'social-media-skills': 'Social media skills for AI agents.'
     };
     // Repos that also belong to the Healthcare / Santé filter
     const HEALTH_REPOS = ['carewatch'];
@@ -209,7 +247,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const langTag = repo.language ? `<span>${escapeHtml(repo.language)}</span>` : '';
         const topicTags = topics.map(t => `<span>${escapeHtml(t)}</span>`).join('');
         const forkTag = repo.fork ? '<span>Fork</span>' : '';
-        const extraTags = (EXTRA_TAGS[repo.name] || []).map(t => `<span>${escapeHtml(t)}</span>`).join('');
+        const existingTags = new Set([...topics.map(t=>t.toLowerCase()), (repo.language||'').toLowerCase()]);
+        const extraTags = (EXTRA_TAGS[(repo.name || '').toLowerCase()] || [])
+            .filter(t => !existingTags.has(t.toLowerCase()))
+            .map(t => `<span>${escapeHtml(t)}</span>`).join('');
+        const desc = repo.description || EXTRA_DESC[(repo.name || '').toLowerCase()] || '';
         const homepage = repo.homepage
             ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener" class="project-link"><i class="fas fa-external-link-alt"></i> <span data-i18n="btn_demo">Demo</span></a>`
             : '';
@@ -226,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${stars}
                     </div>
                 </div>
-                <p class="project-desc">${escapeHtml(repo.description || '')}</p>
+                <p class="project-desc">${escapeHtml(desc)}</p>
                 <div class="project-tags">${langTag}${forkTag}${extraTags}${topicTags}</div>
                 <div class="project-links-row">
                     <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> <span data-i18n="btn_code">Code</span></a>
